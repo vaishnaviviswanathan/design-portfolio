@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vaishnavi Viswanathan: security-minded software engineer turned design researcher and maker, working toward design for health.">
+<title>Vaishnavi Viswanathan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday portfolio for a professor: calm, precise, personal
+   IDEA a kolam on the doorstep: dots laid first, lines drawn around them; each project is a dot the thread connects
+   PICTURE a kolam drawn live on a pulli grid in white on cement, as on her own Welcome screen
+   COLOUR cement #A29E96 field, near-white ground, ink #2B251D, kaavi red #9C3B28 accent, completion green only for "done"
+   TYPE Hanken Grotesk 800 display + Hanken Grotesk text
+   LAYOUT laptop: cement band, name and question left, kolam right; then work bands alternating image and text. phone: stack title, kolam, text */
+:root{color-scheme:light dark;--bg:light-dark(#FDFCF9,#16140f);--card:light-dark(#fff,#1f1c17);--ink:light-dark(#2B251D,#efe9df);--mut:light-dark(#6B6357,#b3ab9f);--faint:light-dark(#948C81,#857d71);--line:light-dark(rgba(43,37,29,.12),rgba(239,233,223,.14));--cem:light-dark(#A29E96,#5c5952);--cemd:light-dark(#97928A,#4f4c46);--kaavi:light-dark(#9C3B28,#d86a52);--tint:light-dark(#F0ECE3,#24211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,5vw,60px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:.4em}
+h3{font-size:21px;font-weight:700;margin:1.2em 0 .3em}
+p{margin:.6em 0;max-width:66ch}
+a{color:var(--kaavi)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--cem);color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px));font-size:15px;border-bottom:1px solid rgba(255,255,255,.18)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--cem);z-index:6}
+nav b{margin-right:auto;font-weight:800;letter-spacing:-.01em}
+nav a{color:#fff;text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--cem);color:#fff;display:grid;gap:clamp(18px,2.4vw,32px);padding-block:clamp(28px,4vw,52px)}
+.hero>*{max-width:1240px;width:100%;margin:0 auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.intro p{margin:.4em 0}
+.hero p{font-size:19px;color:#fff}
+.hero .q{font-size:clamp(22px,2.6vw,28px);font-weight:500;line-height:1.3;margin:.8em 0;max-width:22em}
+.art{margin:0 auto}.art img{border-radius:16px}.art figcaption{color:#fff;font-size:14px;margin-top:8px;opacity:.9}.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn.ghost{background:transparent;border:2px solid #fff;padding:10px 18px;margin-left:8px}
+.btn{display:inline-block;background:var(--kaavi);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;border-top:1px solid rgba(255,255,255,.35);padding-top:16px;font-size:15px}
+.facts strong{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tint{background:var(--tint)}
+.k{color:var(--kaavi);font-weight:700}
+img{display:block;border-radius:14px;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.cap{font-size:14px;color:var(--mut);margin:.5em 0 0}
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0}
+.loop div{background:var(--card);border:1px solid var(--line);padding:16px;position:relative}
+.loop div:first-child{border-radius:14px 0 0 14px}.loop div:last-child{border-radius:0 14px 14px 0}
+.loop div+div{border-left:0}
+.loop small{display:block;color:var(--kaavi);font-weight:700;font-size:14px}
+.ret{font-size:15px;color:var(--mut)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.25em 0}
+.essays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.essay{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.essay img{border-radius:0;aspect-ratio:4/3;object-fit:cover;background:#f4f1ea}
+.essay img.contain{object-fit:contain;padding:10px}
+.essay div{padding:16px 18px 20px}
+.essay h3{margin:0 0 .3em;font-size:19px}
+.essay p{font-size:15px;color:var(--mut);margin:0}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:20px}
+.feature img{border-radius:0;height:100%;object-fit:cover}
+.feature>img{min-height:100%;max-height:460px;aspect-ratio:4/3}
+.feature>div:not(.mosaic){padding:clamp(18px,3vw,36px);align-self:center}
+.feature h3{margin-top:0;font-size:clamp(22px,2.4vw,28px)}
+.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.rev>div:first-child{order:2}.rev>img:first-child{order:2}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--card);padding:0}
+.mosaic img{border-radius:0;width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.mosaic.stack{grid-template-columns:1fr}
+.mosaic.stack img{aspect-ratio:16/10}
+.mosaic .wide{grid-column:1/-1;aspect-ratio:16/7}
+.feature>div.diagrams{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:14px;background:#F7F3EA;padding:22px;align-self:stretch}
+.diagrams img{border-radius:6px}
+.feature>div.word{align-self:stretch}
+.word{background:var(--cem);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,48px)!important;min-height:300px}
+.word span{font-size:clamp(36px,4.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.word em{font-style:normal;font-size:17px;margin-top:12px;max-width:24em;opacity:.92}
+.more{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
+@media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}.rev>div:first-child,.rev>img:first-child{order:0}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0;counter-reset:s}
+.flow div{border-top:3px solid var(--kaavi);padding-top:10px;font-size:15px}
+.flow b{display:block;font-size:17px}
+.tl{position:relative;height:64px;margin:24px 0 8px;border-radius:10px;overflow:hidden;display:flex}
+.tl span{display:flex;align-items:center;padding:0 10px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.yrs{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:520px;justify-self:center;width:100%}
+.phones figure,.process figure{margin:0}
+.phone{background:#111;border-radius:38px;padding:9px}
+.phone img{border-radius:30px}
+.process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.process img{border-radius:12px;border:1px solid var(--line)}
+.process figcaption{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.35}
+.process b{color:var(--kaavi);margin-right:4px}
+.henna{background:#fff;padding:14px;aspect-ratio:1/1;object-fit:contain;border:1px solid var(--line)}
+.viewer{position:relative;aspect-ratio:4/3;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+.viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
+.viewer .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0}
+.tag{display:inline-block;vertical-align:middle;font-size:13px;font-weight:700;letter-spacing:0;color:var(--kaavi);border:1px solid var(--kaavi);border-radius:999px;padding:2px 10px;margin-left:8px}
+.lead{font-size:clamp(20px,2.2vw,24px);font-weight:500;line-height:1.35;margin-top:0}
+.cards3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.cards3>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.cards3.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards3 h3{margin:0 0 .4em;font-size:18px}.cards3 p{font-size:15px;color:var(--mut);margin:0}
+.steps{display:grid;gap:0;border-left:2px solid var(--kaavi);margin-left:8px}
+.steps>div{position:relative;padding:0 0 22px 24px}
+.steps>div::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--kaavi)}
+.steps>div:last-child{padding-bottom:0}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mut);font-size:15px}
+@media(max-width:960px){.cards3,.cards3.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards3,.cards3.six{grid-template-columns:minmax(0,1fr)}}
+.illus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.illus figure{margin:0}
+.illus img{aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line)}
+.illus figure:first-child img{object-fit:contain;background:#fff;padding:8px}
+.illus.four{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 8px}@media(max-width:700px){.illus.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.illus b{color:var(--kaavi);margin-right:4px}
+.gallery{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+footer{background:var(--cem);color:#fff}
+footer a{color:#fff}
+@media(max-width:860px){.intro,.split{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.essays{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.process{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.essays,.gallery{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop div{border-radius:0!important;border-left:1px solid var(--line)!important}.loop div+div{border-top:0}nav a.opt{display:none}h3{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:d 3.2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+@media print{nav,body::before,.btn{display:none!important}.feature,.cards3>div,figure,.phones,.process figure,.loop,.steps>div{break-inside:avoid}section,header,footer{break-inside:auto}.hero{min-height:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+
+<nav><b>Vaishnavi Viswanathan</b><a href="#about">Path</a><a href="#security">Security</a><a href="#writing">Essays</a><a href="#research">Research</a><a href="#kolam-lib">Kolam</a><a href="#making">Making</a><a href="#health">Future</a><a href="#contact">Contact</a></nav>
+
+<header class="band hero">
+  <div class="intro">
+    <div>
+      <h1>Vaishnavi Viswanathan</h1>
+      <p class="q">What is an object offering, and what is it telling us it offers?</p>
+    </div>
+    <div>
+      <p>Security-minded software engineer turned design researcher and maker. Nine years building secure cloud and health systems at Oracle; now following the reasoning behind how things are made, from Boulder to Austin, toward design for health and wellbeing.</p>
+      <a class="btn" href="#about">Read my path</a> <a class="btn ghost" href="#security">How I think about security</a>
+    </div>
+  </div>
+  <figure class="art"><img src="img/journey-illustration.jpg" alt="Illustrated map of my journey: Celestial Seasonings in Boulder, Colorado, then Barton Springs Mill and the Blanton Museum of Art in Austin, Texas, leading to design"><figcaption>My path to design, from Celestial Seasonings in Boulder to the Blanton in Austin. Illustration AI-generated for my LinkedIn post.</figcaption></figure>
+  <div class="facts">
+    <div><strong>9 years</strong>Oracle Cloud, Data Cloud, Oracle Health</div>
+    <div><strong>7 essays</strong>published on everyday design</div>
+    <div><strong>M.S. CS</strong>University of Colorado Boulder</div>
+    <div><strong>Security first</strong>Privacy-first authorization for health data</div>
+  </div>
+</header>
+
+<section class="band tint" id="about"><div class="wrap">
+  <h2>From engineering to design</h2>
+  <div class="split">
+    <div>
+      <p>I grew up in Chennai and studied computer science at Anna University and the University of Colorado Boulder. For nine years at Oracle I built cloud platforms and, most recently, privacy-first systems for health data. The part of the work I loved most was explaining how systems connect, in architecture and data-flow diagrams for engineers, legal reviewers and stakeholders.</p>
+      <div class="tl" aria-label="Career timeline 2017 to 2026">
+        <span style="flex:31;background:#6B6357">Data Cloud</span>
+        <span style="flex:29;background:#948C81">OCI</span>
+        <span style="flex:22;background:#6B6357">Data Cloud</span>
+        <span style="flex:20;background:var(--kaavi)">Oracle Health</span>
+      </div>
+      <div class="yrs"><span>2017</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+      <p>Outside work I'm a henna artist, a baker and a Carnatic music enthusiast. Each is a craft where small, careful choices decide how something turns out and how it feels to the person receiving it.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">When it clicked</h3>
+      <p>At Celestial Seasonings in Boulder, I noticed the boxes were designed with the person opening them in mind. At Barton Springs Mill, I had more questions about the sifting machine than about the flour. At the Blanton Museum of Art, the building held me more than the art. Three places, the same reaction each time.</p>
+      <p>I'm drawn to the reasoning behind how things are made, and how those choices shape the way people experience them. It was the same instinct behind my engineering. When my time at Oracle ended in 2026, I decided to follow it.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:2em">What I bring to the table</h3>
+  <p style="max-width:70ch">Few people carry an object all the way from a sketch to something secure, shipped and loved. I've worked on most of that chain, and I want to bring all of it into research.</p>
+  <div class="cards3 bring six">
+    <div><h3>Security and privacy</h3><p>Token-based authorization and least-privilege access across distributed services at Oracle Health; privacy compliance reviews with data-flow diagrams for legal and data-subject-rights obligations.</p></div>
+    <div><h3>Shipping real systems</h3><p>Nine years taking platforms from prototype to global production: zero-downtime cloud migrations across six teams, multi-region releases, CI/CD and observability.</p></div>
+    <div><h3>Hardware and 3D</h3><p>ESP32 sensing and displays, and learning parametric CAD in Fusion for flat-printed parts with living hinges.</p></div>
+    <div><h3>Design research</h3><p>Field observation, short interviews, and weekly essays on the decisions inside everyday objects.</p></div>
+    <div><h3>Creativity and craft</h3><p>Henna, kolam and baking: patient, rule-based handwork, and interface design in Figma for the Kolam Library.</p></div>
+    <div><h3>Carnatic music</h3><p>Part of how I steady myself, and at the heart of the health work I want to do.</p></div>
+  </div>
+  <div class="split" id="security" style="margin-top:2.4em;scroll-margin-top:70px">
+    <div>
+      <h3 style="margin-top:0">Security is part of the design</h3>
+      <p class="lead">A product can have wonderful features and still not be ready to ship. If it isn't secure, it isn't finished. That belief comes with me into everything I design.</p>
+      <p>I learned this at Oracle Health, designing token-based, privacy-first authorization across distributed services, built on least-privilege access: each person and service can reach only what it needs. In health products, security isn't a feature competing with the others; it decides whether the others can ship at all.</p>
+    </div>
+    <div>
+      <ul class="tight">
+        <li><span class="k">Security is invisible, like good design.</span> Nobody notices it when it works; everyone notices when it fails. It's the same quiet care I write about in everyday objects.</li>
+        <li><span class="k">Least privilege is a design principle.</span> Give each person and part only what they need, the way a good tool offers only the controls that matter.</li>
+        <li><span class="k">Trust is the feature.</span> People share their health, their habits, their moods only with products they trust. Without that, the best features never get used.</li>
+        <li><span class="k">Decide it early.</span> Like a socket stamped into metal, security added after launch is expensive and partial. It belongs in the first sketch.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="writing"><div class="wrap">
+  <h2>Learning to see</h2>
+  <p>I started writing a weekly essay on LinkedIn, each one about the decisions inside a single everyday object. Writing them is how I learned to name what I was noticing, and they led me from curiosity to research.</p>
+  <article class="feature">
+    <div class="diagrams">
+      <img src="img/swivel-final.jpg" alt="Exploded diagram of a twist-up balm container: cap, barrel, shaped aperture, balm, platform, threaded stem, base socket">
+      <img src="img/airless-final.jpg" alt="Exploded diagram of an airless pump: cap, actuator, spring, valve, dip tube, pouch, shell">
+    </div>
+    <div>
+      <h3>Why good skincare stopped coming in jars</h3>
+      <p>A jar means fingers, and fingers mean contamination. I took apart three answers to one question: how do you get product out without spoiling what's left? The twist-up tube still leaves the used surface exposed. Add a lid with a shaped opening and the cream emerges as a flower, sealed between uses. The airless pump goes furthest: a one-way valve and a collapsing pouch, so the product never meets air until you use it.</p>
+      <p>None of this is about convenience. It solves a problem you can't see, in a place you'll never look, months from now.</p>
+      <p class="cap">Exploded diagrams drawn for the essay with Adobe Firefly and Figma. <a href="https://www.figma.com/design/fZBuwIWscO7EykgK2w37nR/Untitled?m=auto&amp;t=woqj1mfRrhu0i7QD-1">View the Figma file →</a></p>
+      <a class="more" href="https://lnkd.in/p/gSvYmF67">Read on LinkedIn →</a>
+    </div>
+  </article>
+  <article class="feature rev">
+    <img src="img/apple-lid.jpg" alt="Lifting the lid of an Apple laptop box, which slides off slowly">
+    <div>
+      <h3>Packaging as the product</h3>
+      <p>I've kept every Apple box I've owned. The fit between lid and base is tight enough to trap air, so the lid can't drop fast. Someone decided the first seconds of owning the thing should feel unhurried, and solved it with nothing but air and tolerance.</p>
+      <p>Presentation isn't decoration on top of the thing; it shapes how the thing is received. As an engineer, "done" meant it worked. I'm now paying attention to the other kind of done. The pretty things I keep for a while. The considered ones I never throw out.</p>
+      <a class="more" href="https://lnkd.in/p/gNH4jFwQ">Read on LinkedIn →</a>
+    </div>
+  </article>
+  <article class="feature">
+    <img src="img/kitchenaid-hub.jpg" alt="The chrome attachment hub on the front of a red KitchenAid mixer, stamped Since 1919">
+    <div>
+      <h3>Interface contracts existed before software did</h3>
+      <p>Every interface is a promise you can't take back. I spent a decade honouring that in software and assumed it was a software problem. Then I found the hub under the chrome cap on my KitchenAid: a socket specified in 1937 for attachments that didn't exist yet, so a pasta roller made decades ago still fits a mixer made this year.</p>
+      <p>Software can deprecate an old version and patch a mistake in days. Hardware can't. There's no migration path for a hole in a piece of metal, so the thinking has to happen before anything is made.</p>
+      <a class="more" href="https://lnkd.in/p/gQFDw5My">Read on LinkedIn →</a>
+    </div>
+  </article>
+  <article class="feature rev">
+    <div class="mosaic stack">
+      <img src="img/bins-counter.jpg" alt="Three identical holes in a counter, with Trash, Recycle and Compost labels on a rail above them">
+      <img src="img/bins-illustrated.jpg" alt="A second waste station with illustrated panels for landfill, recycling and compost at knee height">
+    </div>
+    <div>
+      <h3>The bin that undoes itself</h3>
+      <p>At a Whole Foods waste station, three identical openings sat under labels at eye level, with the colour coding on barrels out of sight. Holding a container from their own salad bar, I fell back on a rule I'd made up long ago and chose trash. When a system isn't clear, people don't guess carefully. They default, and the default is trash.</p>
+      <p>A second station uses illustrations, even a hand placing a paper cup, but at knee height, away from the openings. And no sign can reveal that a paper container has a plastic lining. The store chose the container and knows what it's made of; the person holding it doesn't. The fix isn't more signage. It's putting the answer where the hand is.</p>
+      <a class="more" href="https://lnkd.in/p/gtuxszgD">Read on LinkedIn →</a>
+    </div>
+  </article>
+  <h3 style="margin-top:2em">More essays</h3>
+  <ul class="tight">
+    <li><a href="https://lnkd.in/p/gPWcMhNK">Still exploring, and energized about where it leads</a>: three places, one reaction, and the moment it clicked.</li>
+    <li><a href="https://lnkd.in/p/gEsS92MF">The reasoning disappears into the result</a>: a mixer hub, a water-tank grip and a zigzag roofline.</li>
+    <li><a href="https://lnkd.in/p/gdvY4Bmt">The word I was missing: affordance</a>: how Don Norman's <i>The Design of Everyday Things</i> changed the question I ask.</li>
+  </ul>
+</div></section>
+
+<section class="band tint" id="research"><div class="wrap split">
+  <div>
+    <h2>From noticing to research: the café that sets the soundtrack</h2>
+    <p>Summer Moon, Austin, 24 October 2026. An hour of non-participant observation and two short staff interviews, asking how a café used as a workplace supports or works against that use.</p>
+    <h3>What I saw</h3>
+    <ul class="tight">
+      <li>Nearly every customer had a laptop and a drink; most wore earphones.</li>
+      <li>Outlets, air conditioning, daylight and a street view all supported long stays.</li>
+      <li>Loud music and audible staff conversation worked against focus.</li>
+      <li>Nobody hesitated at the single-handle entrance door.</li>
+    </ul>
+    <h3>What staff told me</h3>
+    <p>Music runs from Spotify through three evenly spaced speakers and is turned up by hand when it's busy, down when it's quiet. Peak is 9 to 10 on Fridays, Saturdays and Sundays; that afternoon was unusually calm.</p>
+    <p class="cap">Limits: one visit on a quiet day; counts informal; a second visit in the busy window is planned, plus a comparison with Capital One Café and Mozart's Coffee using four fixed counts.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">A working hypothesis: each side corrects for the other</h3>
+    <div class="loop">
+      <div><small>1 · the room</small>A crowd raises the noise</div>
+      <div><small>2 · the staff</small>Turn the music up by hand</div>
+      <div><small>3 · the customers</small>Put on earphones to cancel it</div>
+    </div>
+    <p class="ret">My hypothesis, not yet a finding: the café designs carefully for physical comfort but leaves sound to whoever is behind the counter, and the earphones may be customers compensating for music that staff raise to cover the crowd. One quiet afternoon can't confirm it; visits in the busy window and short customer interviews would.</p>
+    <h3>Next study: Whole Foods smart carts</h3>
+    <p>Why do so few shoppers take the scan-as-you-shop cart? The store only hears from people who already use it, so it is blind to the ones who walk past. I count adopters against walkers-by over a fixed period and ask a few non-adopters whether they knew what it was.</p>
+    <h3>Door signals, in progress</h3>
+    <p>At Capital One Café I couldn't tell whether to push or pull. I told the staff a sign would help and will return to see if it changed; Summer Moon's single handle is the control case.</p>
+  </div>
+</div></section>
+
+<section class="band" id="kolam-lib"><div class="wrap">
+  <h2>From henna to the Kolam Library</h2>
+  <p>I'm a henna artist. While I was a student at CU Boulder, I volunteered as a henna artist at AID Colorado events.</p>
+  <p>Then I started learning Procreate on the iPad and drew my henna designs there, to make my artwork digital. Drawing digitally led me back to the pattern tradition I grew up with: kolam. And sketching kolams on a dot grid is what made me want to build a tool that teaches them, which became the Kolam Library app.</p>
+  <p><a class="more" href="https://www.instagram.com/hennabyvaishnavi/">See my henna work on Instagram, @hennabyvaishnavi →</a></p>
+  <div class="illus four">
+      <figure><img src="img/henna-digital.jpg" alt="My henna painting in deep maroon: paisleys, petals and a checkered leaf"><figcaption class="cap"><b>1</b> Henna, made digital in Procreate</figcaption></figure>
+      <figure><img src="img/henna-ipad.jpg" alt="A henna design in progress in Procreate on an iPad"><figcaption class="cap"><b>2</b> Working on the iPad</figcaption></figure>
+      <figure><img src="img/kolam-sketches.jpg" alt="Hand-drawn kolam patterns on paper"><figcaption class="cap"><b>3</b> Kolam studies by hand</figcaption></figure>
+      <figure><img src="img/kolam-ipad.jpg" alt="A kolam drawn digitally on a dot grid"><figcaption class="cap"><b>4</b> Kolam on a digital dot grid, the seed of the app</figcaption></figure>
+    </div>
+  <h3 style="margin-top:2em">The Kolam Library</h3>
+  <div class="split">
+    <div>
+      <p>An iOS app concept for learning kolam, the South Indian doorstep drawing of loops around a grid of dots (pulli), drawn in rice flour each morning. It answers a decline I have seen first-hand, including at the Mylapore kolam festival in Chennai. Two screens are built in Figma so far, Welcome and Library; four more exist as concepts.</p>
+      <h3>Decisions</h3>
+      <ul class="tight">
+        <li><span class="k">Library first, nothing locked:</span> the front door is the whole collection.</li>
+        <li><span class="k">Difficulty as pulli dots, 1 to 5,</span> in kaavi red, the form's own vocabulary.</li>
+        <li><span class="k">"Pulli" taught once,</span> then plain "dots" everywhere after.</li>
+        <li><span class="k">Practice one step per screen,</span> modelled on HelloFresh after a Mobbin study of Headspace, HelloFresh, Cosmos and Apple Weather.</li>
+        <li><span class="k">Trace mode corrects gently</span> rather than marking failure; green appears only for completion.</li>
+        <li><span class="k">Cement ground tested and rejected</span> for the Library; near-white read better.</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <figure><div class="phone"><img src="img/fig-welcome.png" alt="Kolam Library Welcome screen: a white kolam on a cement gradient, the ritual line, and a kaavi Begin button"></div><figcaption class="cap">Welcome: my layout and kolam, final polish done with AI assistance</figcaption></figure>
+      <figure><div class="phone"><img src="img/fig-library.png" alt="Kolam Library screen: four categories from 3-dot to 9-dot kolams with progress bars and design counts"></div><figcaption class="cap">Library: generated with AI assistance from my design decisions</figcaption></figure>
+    </div>
+  </div>
+  <h3 style="margin-top:2em">How the Welcome screen was built, step by step in Figma</h3>
+  <div class="process">
+    <figure><img src="img/step1.png" alt="Step 1: kolam alone on cement"><figcaption><b>1</b> The kolam alone</figcaption></figure>
+    <figure><img src="img/step2.png" alt="Step 2: label added under the kolam"><figcaption><b>2</b> A quiet label</figcaption></figure>
+    <figure><img src="img/step3.png" alt="Step 3: the ritual line added"><figcaption><b>3</b> The ritual line</figcaption></figure>
+    <figure><img src="img/step4.png" alt="Step 4: origin note and a Begin button"><figcaption><b>4</b> Origin note and action</figcaption></figure>
+    <figure><img src="img/fig-welcome.png" alt="Final Welcome screen"><figcaption><b>5</b> Final, refined with AI assistance</figcaption></figure>
+  </div>
+  <p class="cap">Steps 1 to 4 are my own build in Figma. For step 5, I directed the changes and an AI assistant applied them through Figma: a smaller kolam so the words lead, a soft light on the cement like a lit doorstep, and "Begin" in sentence case so it reads as an invitation. <a href="https://www.figma.com/design/U0z0UeRJ5YmbkNopYVbjXP/Untitled?m=auto&amp;t=woqj1mfRrhu0i7QD-1">View the Figma file →</a></p>
+  <p class="cap">Four more screens (Category, Pattern Detail, Practice and Trace) were sketched as concepts with an AI assistant and are not yet built in Figma.</p>
+</div></section>
+
+<section class="band tint" id="making"><div class="wrap">
+  <h2>Making: electronics and 3D</h2>
+  <p>To study objects properly, I want to be able to build them. Since November 2026 I have been learning physical computing, and every build has a log of decisions, bugs and lessons. I use AI assistants to help write code; the debugging, wiring and decisions are mine. I'm inspired by the women on Instagram who design and build their own cyberdecks and share why they made each choice.</p>
+  <div class="split" style="margin-top:20px">
+    <div>
+      <div class="shots" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <figure style="margin:0"><img src="img/board-small.jpg" alt="Waveshare ESP32-S3 board with a 1.47 inch touch display, back view"><figcaption class="cap">The board: ESP32-S3 with a 1.47" touch screen</figcaption></figure>
+        <figure style="margin:0"><img src="img/screen-hello.jpg" alt="The 1.47 inch screen showing overlapping Hello World text in bright colours"><figcaption class="cap">First light, 12 November: my code drawing on the screen</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Networked sensing on ESP32</h3>
+      <p>A board that joins Wi-Fi, finds its approximate location from its connection, fetches live weather and signals it with a light (fast blink for rain). The screen is where this is heading: a small desk display that shows the day's weather at a glance. Getting "Hello World" to draw on it was the stepping stone; the weather display is what it grows into next, then body signals such as heart rate.</p>
+      <p class="cap">Lessons logged: check a request succeeded before suspecting the parsing; parse structure, not words; library and board versions must match.</p>
+    </div>
+  </div>
+  <div class="split" id="three-d" style="margin-top:2.4em">
+    <div>
+      <div class="viewer" id="viewer" aria-label="Interactive 3D model of the wallet card stand"><img class="fallback" src="img/wallet-stand.png" alt="Top view and folded side view of the wallet card stand"></div>
+      <p class="cap">The CAD model. Drag to turn it, scroll or pinch to zoom.</p>
+    </div>
+    <div>
+      <p class="cap" style="margin-top:0">Learning parametric CAD in Autodesk Fusion, for parts printed flat with no assembly.</p>
+      <h3 style="margin-top:.4em">Wallet card stand <span class="tag">CAD design, not yet printed</span></h3>
+      <p>My steel phone stand works, but it's heavy and never with me. The best stand is the one you carry, so this one lives in a wallet card slot.</p>
+      <ul class="tight">
+        <li><span class="k">One flat piece,</span> 85 × 54 × 2 mm, about 10 g: a credit card's footprint.</li>
+        <li><span class="k">Strength from geometry,</span> not thickness: it folds into a locked A-frame at 63°.</li>
+        <li><span class="k">Living hinges,</span> a 0.5 mm skin printed in place, so no screws or assembly.</li>
+        <li><span class="k">A cable notch</span> in the front lip, for charging while docked.</li>
+        <li><span class="k">Scope cut on purpose:</span> phone and Kobo e-reader only, never a tablet.</li>
+      </ul>
+      <h3>Design decisions to test</h3>
+      <p>PETG over PLA, because thin PLA hinges tend to crack after repeated folding. A right-angle cable for portrait charging, because a straight plug likely won't fit under a device on a 2 mm floor. Every trade favoured carry over versatility. Printing and fold-testing it is the next step, and the test will tell me which of these held up.</p>
+      <p class="cap">The brief and design decisions are mine. The parametric model was generated with an AI assistant as a starting point, which I am now learning to build and refine myself in Fusion.</p>
+    </div>
+  </div>
+  <div class="split" id="nametag" style="margin-top:2.4em">
+    <div>
+      <div class="viewer" id="viewer2" aria-label="Interactive 3D model of the name tag"><img class="fallback" src="img/nametag-fusion.jpg" alt="The name tag assembly in Autodesk Fusion: a rounded plate with VAISHNAVI on top and a row of seven icons"></div>
+      <p class="cap">The exported model. Drag to turn it, scroll or pinch to zoom. The plate and name are mine; the icons and magnet part were provided by the makerspace.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Name tag, from a makerspace class <span class="tag">CAD design, not printed</span></h3>
+      <p>Made in Autodesk Fusion during a makerspace class. I modelled the name tag itself: the rounded plate with my name on top.</p>
+      <p>The makerspace provided the other two parts, the strip of seven icons (space_icons) and the magnet part (tag_magnet), and I brought them into my design as an assembly.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="health"><div class="wrap">
+  <h2>Where I'm heading: two research directions</h2>
+  <p style="max-width:70ch;margin-bottom:1.6em">Two years at Oracle Health showed me how much care sits behind health data: who may see it, and how it is protected. Alongside that, I have become curious about how the mind handles stress, and how habits can change from negative to positive. I want to work where design, technology and health meet.</p>
+  <p style="max-width:70ch;margin-bottom:1.6em"><span class="k">The common thread:</span> devices that sense what is happening, in the body or in the air around us, and help at the right moment, without the person having to stop and reach for something. Both directions below are concepts, not built.</p>
+  <div class="split" id="music" style="scroll-margin-top:70px">
+    <div>
+      <h3 style="margin-top:0">Why this matters to me: Carnatic music</h3>
+      <p class="lead">Music has always been how I find my way back to calm.</p>
+      <p>I grew up in Chennai, where my parents still live. Every December I go to the Margazhi concerts with my mother, including performances by the Trichur Brothers and Ranjani-Gayatri.</p>
+      <p>I have learned Carnatic music, but most of what I understand comes from listening and enjoying it, not from studying theory in depth. I love trying to name a song's raga and noticing when two songs share one. I'm still not very good at it. My maternal grandfather was.</p>
+    </div>
+    <div>
+      <p>Ragas also carry feelings for me. Hamir Kalyani makes me happy. When I felt down, my mother would play Malahari to help me heal and calm my nerves. That memory is why music, not a notification or a chart, is the first thing I reach for when I think about designing for stress.</p>
+      <p class="cap">Personal experiences and open questions, not claims about what any raga does.</p>
+    </div>
+  </div>
+  <div class="split" style="margin-top:28px">
+    <div>
+      <h3 style="margin-top:0">Direction 1: A calm companion for anxious moments <span class="tag">Concept, not built</span></h3>
+      <p>In a moment of stress or anxiety, nobody thinks to open an app and search for calming music. The hardest part isn't the music; it's remembering to reach for it. I want a system that notices first and offers help before I have to think.</p>
+      <h3>Why music</h3>
+      <p>The evidence is encouraging. A review of 104 randomised controlled trials with 9,617 participants found that music interventions reduced both physiological and psychological measures of stress (<a href="https://www.dare.uva.nl/id/41f4d8b7-a651-4ca1-b081-1f06682d6145">de Witte et al., 2020</a>). Carnatic music is what steadies me, and whether a familiar tradition works differently from generic "calm" playlists is something I want to study.</p>
+      <p>I plan to prototype it inside the Apple ecosystem I already live in, so it needs no new hardware to start. Nothing below is built yet; it is a design and research plan.</p>
+    </div>
+    <div>
+      <div class="steps">
+        <div><b>Apple Watch</b><span>Senses heart rate rising while I'm sitting still, not exercising</span></div>
+        <div><b>A gentle tap</b><span>Asks first, because music starting in a meeting could add stress</span></div>
+        <div><b>iPhone Shortcut</b><span>One tap starts the routine</span></div>
+        <div><b>Apple Music</b><span>Plays a downloaded Carnatic playlist that calms me, offline</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="split" style="margin-top:28px">
+    <div>
+      <h3 style="margin-top:0">How I plan to build it</h3>
+      <ol class="tight">
+        <li><span class="k">One tap first:</span> a Watch shortcut that starts the music, to remove the "remember to reach for it" problem.</li>
+        <li><span class="k">Two weeks of self-tracking:</span> logging how I felt beside what the Watch measured, to see whether the numbers match the feeling.</li>
+        <li><span class="k">A small Watch app</span> that detects the pattern and taps my wrist.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Questions I want to research</h3>
+      <ul class="tight">
+        <li>How can a wearable tell stress apart from exertion?</li>
+        <li>When should a device act on its own, and when should it ask?</li>
+        <li>How do you avoid false alarms while keeping the data private?</li>
+        <li>Does help that arrives at the right moment actually change how a person feels?</li>
+        <li>Does music from a person's own tradition calm them more than generic relaxing music?</li>
+        <li>What emotions can different ragas evoke, and how much do responses vary between listeners?</li>
+      </ul>
+      <p class="cap">One constraint already found: third-party apps generally can't read heart rate live in the background, which shapes the design.</p>
+      <h3>Privacy by design</h3>
+      <p>Heart-rate and mood data are among the most personal data there is. From my security work, the rule is to collect the least, keep it on the device where possible, and make it obvious to the wearer what is stored and why.</p>
+    </div>
+  </div>
+  <div class="split" id="odour" style="margin-top:2.4em;padding-top:2em;border-top:1px solid var(--line)">
+    <div>
+      <h3 style="margin-top:0">Direction 2: An odour-aware pocket device <span class="tag">Concept, not built</span></h3>
+      <p>Unpleasant odours are a quiet, awkward problem in closed spaces: trains, theatres, airplanes, and every room at home. I want a device the size of a travel perfume bottle that notices the odour by itself and responds, with no button to press and working even in the dark.</p>
+      <p>My first sketch of it: an odour (VOC) sensor as the trigger, the small ESP32 board I'm learning on as the controller, and a silent fan over a scented pad. A room-size version could follow. Airplanes could be a strong first setting, since nobody can open a window or step away.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Questions I want to research</h3>
+      <ul class="tight">
+        <li>In a shared space, should it remove the odour, for example through a carbon filter, rather than add scent? Fragrance affects everyone nearby, and some people are sensitive to it.</li>
+        <li>How reliably can a small sensor tell an unpleasant odour from food, perfume or ordinary cabin air?</li>
+        <li>How should it respond discreetly, so it eases embarrassment instead of drawing attention?</li>
+        <li>What would an airline or train operator need before allowing it on board?</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap split">
+  <div>
+    <h2>Looking for a PhD at the meeting of design, making and health</h2>
+    <p>I want to build tangible and wearable systems that notice what is happening, in the body or in the air around us, offer help at the right moment, and to study whether they actually help.</p>
+  </div>
+  <div>
+    <p style="font-size:20px;font-weight:700;margin-top:0">11vaishnaviviswanathan@gmail.com</p>
+    <p>Instagram: <a href="https://www.instagram.com/designbyvaishnaviviswan/">@designbyvaishnaviviswan</a> (design) and <a href="https://www.instagram.com/hennabyvaishnavi/">@hennabyvaishnavi</a> (henna)</p>
+    <p>Austin, Texas. A written portfolio with full details of each project is available on request.</p>
+    <p><a class="more" href="Vaishnavi_Viswanathan_Portfolio.pdf" style="color:#fff">Download this portfolio as a PDF →</a></p>
+    <p class="cap" style="color:#fff;opacity:.85">How this portfolio was made: I used AI assistants to help draft text, write code, generate some models and screens, and build this site. The observations, photos, essays' ideas, design decisions and henna art are my own, and each AI-assisted piece is marked where it appears.</p>
+  </div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+function stlViewer(id,src,rotX,camPos,colour,ink){
+const box=document.getElementById(id);if(!box)return;
+try{
+  if(!window.THREE||!THREE.STLLoader||!THREE.OrbitControls) throw 0;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,4/3,1,2000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6b6357,0.45));
+  const d=new THREE.DirectionalLight(0xffffff,0.55);d.position.set(60,140,80);scene.add(d);
+  const d2=new THREE.DirectionalLight(0xffffff,0.2);d2.position.set(-80,60,40);scene.add(d2);
+  const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.enablePan=false;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotate=!still;ctl.autoRotateSpeed=1.2;
+  ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  fetch(src).then(x=>x.json()).then(j=>{const bin=atob(j.stl),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const g=new THREE.STLLoader().parse(u.buffer);
+    let vc=false;
+    if(ink&&g.attributes.color){const C=g.attributes.color.array,a=new THREE.Color(colour),b=new THREE.Color(ink);
+      for(let t=0;t<C.length;t+=3){const c=(C[t]+C[t+1]+C[t+2])<1.2?b:a;C[t]=c.r;C[t+1]=c.g;C[t+2]=c.b}vc=true}
+    g.computeVertexNormals();g.center();
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:vc?0xffffff:colour,vertexColors:vc,roughness:.55,metalness:.05}));
+    m.rotation.x=rotX;scene.add(m);
+    cam.position.set(...camPos);cam.lookAt(0,0,0);
+    box.innerHTML='';box.appendChild(r.domElement);size();
+    new ResizeObserver(size).observe(box);
+    const loop=()=>{ctl.update();r.render(scene,cam);requestAnimationFrame(loop)};loop();
+  }).catch(()=>{});
+}catch(e){}
+}
+stlViewer('viewer','wallet_stand.json',-Math.PI/2,[0,92,112],0xA29E96);
+stlViewer('viewer2','nameplate.json',0,[0,100,120],0xD9D2C3,0x2F3A45);
+</script>
+
+</body>
+</html>
