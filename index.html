@@ -125,6 +125,13 @@ footer a{color:#fff}
 @media(max-width:860px){.process{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.essays,.gallery{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop div{border-radius:0!important;border-left:1px solid var(--line)!important}.loop div+div{border-top:0}nav a.opt{display:none}h3{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:d 3.2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+@media print{
+  section.band{break-before:page}
+  footer{break-before:page}
+  h2,h3,h4{break-after:avoid}
+  .tl,.yrs,.cards3,.process,.illus,.phones,.shots,.viewer,.loop,.steps,figure,img{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
 @media print{nav,body::before,.btn{display:none!important}.feature,.cards3>div,figure,.phones,.process figure,.loop,.steps>div{break-inside:avoid}section,header,footer{break-inside:auto}.hero{min-height:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -458,7 +465,7 @@ footer a{color:#fff}
   </div>
   <div>
     <p style="font-size:20px;font-weight:700;margin-top:0">11vaishnaviviswanathan@gmail.com</p>
-    <p>Instagram: <a href="https://www.instagram.com/designbyvaishnaviviswan/">@designbyvaishnaviviswan</a> (design) and <a href="https://www.instagram.com/hennabyvaishnavi/">@hennabyvaishnavi</a> (henna)</p>
+    <p>Instagram: <a href="https://www.instagram.com/hennabyvaishnavi/">@hennabyvaishnavi</a> (henna)</p>
     <p>Austin, Texas. A written portfolio with full details of each project is available on request.</p>
     <p><a class="more" href="Vaishnavi_Viswanathan_Portfolio.pdf" style="color:#fff">Download this portfolio as a PDF →</a></p>
     <p class="cap" style="color:#fff;opacity:.85">How this portfolio was made: I used AI assistants to help draft text, write code, generate some models and screens, and build this site. The observations, photos, essays' ideas, design decisions and henna art are my own, and each AI-assisted piece is marked where it appears.</p>
